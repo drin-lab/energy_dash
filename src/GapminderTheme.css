@@ -1,0 +1,114 @@
+/* Gapminder — estilo Apple. Cores de sistema da Apple (modo claro). */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+.gm-root {
+  --bg: #f5f5f7;
+  --tile: #ffffff;
+  --label: #1d1d1f;
+  --sec: #6e6e73;
+  --grid: #e8e8ed;
+  --axis: #d2d2d7;
+  --seg: #e8e8ed;
+  --segsel: #ffffff;
+  --eyebrow: #7c1194;
+  --tipbg: #ffffff;
+  --af: #007aff;
+  --am: #ff9500;
+  --as: #ff2d55;
+  --eu: #8a2be2;
+  --oc: #30b0c7;
+  --stroke: #ffffff;
+  --bar:#5856d6;;
+
+
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--label);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter",
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  border-radius: 24px;
+}
+
+/* barras do BarChart */
+.gm-bar { fill: var(--bar); }
+.gm-value { font-size: 10px; fill: var(--label); font-variant-numeric: tabular-nums; }
+.gm-label { font-size: 10px; fill: var(--label); }
+.gm-chart-title { font-size: 15px; font-weight: 600; fill: var(--label); }
+
+
+
+/* Cabeçalho */
+.gm-header { display: flex; flex-direction: column; gap: 6px; }
+.gm-eyebrow {
+  margin: 0; display: flex; align-items: center; gap: 5px;
+  font-size: 8px; font-weight: 600; color: var(--eyebrow);
+}
+.gm-title {
+  margin: 0; font-size: 36px; line-height: 1.05; font-weight: 700; letter-spacing: -0.025em;
+}
+.gm-subtitle { margin: 0; font-size: 15px; line-height: 1.4; color: var(--sec); }
+
+/* Card */
+.gm-card {
+  background: var(--tile); border-radius: 20px; padding: 18px;
+  display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+}
+.gm-controls {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+
+/* Legenda em pílulas */
+.gm-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.gm-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 11px;
+  border: 0; border-radius: 999px; background: var(--seg); color: var(--label);
+  font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.gm-chip.off { color: var(--sec); }
+.gm-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.dot-af { background: var(--af); }
+.dot-am { background: var(--am); }
+.dot-as { background: var(--as); }
+.dot-eu { background: var(--eu); }
+.dot-oc { background: var(--oc); }
+.gm-chip.off .gm-dot { background: transparent; box-shadow: inset 0 0 0 1.5px var(--sec); }
+
+/* Controle segmentado */
+.gm-segmented { display: inline-flex; gap: 2px; padding: 3px; background: var(--seg); border-radius: 10px; }
+.gm-seg {
+  min-height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--label); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background 0.2s;
+}
+.gm-seg.sel { background: var(--segsel); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.04); }
+
+/* Gráfico */
+.gm-plot { position: relative; }
+.gm-plot svg { display: block; overflow: visible; }
+.gm-grid { stroke: var(--grid); stroke-width: 1; }
+.gm-axis { stroke: var(--axis); stroke-width: 1; fill: none; }
+.gm-tick { font-size: 10px; fill: var(--sec); font-variant-numeric: tabular-nums; }
+.gm-axis-title { font-size: 10px; font-weight: 900; fill: var(--sec); }
+
+
+
+
+/* Tooltip */
+.gm-tooltip {
+  position: absolute; z-index: 2; box-sizing: border-box; pointer-events: none;
+  display: flex; flex-direction: column; gap: 6px; padding: 14px 16px;
+  background: var(--tipbg); border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+.gm-tt-name { font-size: 15px; font-weight: 600; color: var(--label); }
+.gm-tt-sub {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--sec);
+  padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px solid var(--grid);
+}
+.gm-tt-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 12px; color: var(--sec); }
+.gm-tt-row strong { font-size: 13px; font-weight: 500; color: var(--label); font-variant-numeric: tabular-nums; }
+
+/* Rodapé */
+.gm-footer { display: flex; justify-content: space-between; gap: 16px; font-size: 11px; color: var(--sec); }
